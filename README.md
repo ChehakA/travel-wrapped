@@ -5,6 +5,11 @@ Everything comes from one `trips.json` file. Edit it, render, post.
 
 ![Final card from the example](docs/card.png)
 
+## Use this template
+
+Click **[Use this template](https://github.com/ChehakA/travel-wrapped/generate)** to get your own copy, then clone it
+to your computer and build on it. Keep your real trips in `private/`, as described below, especially if your copy is public.
+
 ## Your data stays private
 
 ```
