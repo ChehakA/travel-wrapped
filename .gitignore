@@ -1,0 +1,6 @@
+# your trips, photos and videos never get committed
+private/
+out/
+build/
+__pycache__/
+.DS_Store

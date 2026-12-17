@@ -1,0 +1,25 @@
+{
+  "name": "Alex",
+  "year": 2026,
+  "flights": [
+    {"date": "2026-01-12", "from": "BOS", "to": "LHR", "minutes": 400},
+    {"date": "2026-01-20", "from": "LHR", "to": "BOS", "minutes": 450},
+    {"date": "2026-02-18", "from": "BOS", "to": "DEN", "minutes": 275},
+    {"date": "2026-02-23", "from": "DEN", "to": "BOS", "minutes": 235},
+    {"date": "2026-04-03", "from": "BOS", "to": "ORD", "minutes": 180},
+    {"date": "2026-04-06", "from": "ORD", "to": "BOS", "minutes": 140},
+    {"date": "2026-05-15", "from": "BOS", "to": "SEA", "minutes": 375},
+    {"date": "2026-05-22", "from": "SEA", "to": "HNL", "minutes": 365},
+    {"date": "2026-05-30", "from": "HNL", "to": "SEA", "minutes": 330},
+    {"date": "2026-06-01", "from": "SEA", "to": "BOS", "minutes": 315},
+    {"date": "2026-08-09", "from": "BOS", "to": "LIS", "minutes": 400},
+    {"date": "2026-08-19", "from": "LIS", "to": "BOS", "minutes": 470},
+    {"date": "2026-10-10", "from": "BOS", "to": "DEN", "minutes": 275},
+    {"date": "2026-10-14", "from": "DEN", "to": "BOS", "minutes": 235}
+  ],
+  "photo_stops": [
+    {"after": "2026-02-18", "title": "Denver", "caption": "Denver, February", "photos": ["mountains.png", "dusk.png"]},
+    {"after": "2026-05-22", "title": "Honolulu", "caption": "Honolulu, May", "photos": ["beach.png", "sunset.png", "park.png"]}
+  ],
+  "pilot": {"hours": 12.5, "landings": 34, "aircraft": "Cessna 172"}
+}
