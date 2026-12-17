@@ -2,7 +2,7 @@ name: Render the example video
 on:
   push:
     branches: [main]
-    paths: ["example/**", render.py, globe.c, setup_map.py]
+    paths: ["example/**", render.py, globe.c, setup_map.py, "fonts/**", "data/**"]
   workflow_dispatch:
 permissions:
   contents: read

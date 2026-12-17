@@ -1,6 +1,6 @@
 # Travel Wrapped
 
-A Spotify-Wrapped-style video of a year of flights on a glowing 3D globe, plus the flying you do yourself.
+A Spotify-Wrapped-style video of a year of flights and road trips on a 3D globe, plus any flying you do yourself.
 Everything comes from one `trips.json` file. Edit it, render, post.
 
 ![Final card from the example](docs/card.png)
@@ -46,6 +46,14 @@ your private folder, so render your own video on your computer.
 Optional: `"skip": true` leaves a flight out but keeps the record, `"date_label": "JUN"` replaces the
 on-screen date, and `"note"` is only for you. City names are in `data/airports.json`.
 
+**Add a road trip:** `path` is the route as `[latitude, longitude]` points. Give a point a name to show it
+as a stop. A handful of points along the highway is enough. `miles` and `minutes` cover the whole trip.
+
+```json
+{"date": "2026-05-17", "title": "Portland", "round_trip": true, "miles": 348, "minutes": 360,
+ "path": [["Seattle", 47.61, -122.33], [47.04, -122.90], [46.14, -122.91], ["Portland", 45.52, -122.68]]}
+```
+
 **Add photos:** put them in `private/photos/` (jpg, png or iPhone heic), then list up to three per stop.
 The stop plays after the last flight on or before `after`.
 
@@ -54,22 +62,36 @@ The stop plays after the last flight on or before `after`.
 ```
 
 **Add lessons:** `"pilot": {"hours": 12.5, "landings": 34, "aircraft": "C172"}`. Values above are examples; `null` shows "add yours".
+For a single lesson use `"pilot": {"minutes": 45}`.
+
+**Change the look** with these lines at the top of `trips.json`:
+
+| Setting | Choices |
+|---|---|
+| `theme` | `daylight`, `midnight`, `sunset`, `lilac`, `aurora`, `rosegold` |
+| `font` | `DM Serif Display`, `CaveatTW`, `OutfitTW`, `QuicksandTW`, `PlayfairDisplayTW`, `Anton`, or any font file you add to `fonts/` |
+| `dates` | `month` hides exact days; leave it out to show them |
 
 **New year:** change `year` and replace the flights. Totals, top route and camera moves update themselves.
 
 Rendering prints a `check:` line whenever you land at one airport and leave from another. Some are normal
 (a drive between cities), but it also catches missing or extra flights.
 
-## Files
+## Change the code
 
-| File | What it does |
+| To change | Look in |
 |---|---|
-| `private/` | Your flights and photos (never committed) |
-| `example/` | Made-up trips to try it with |
-| `render.py` | Timeline, camera, text and video export |
-| `globe.c` | Draws the globe |
-| `setup_map.py` | Downloads the map and builds the globe texture |
+| Scene order and length | `render.py`, `# ---- timeline` |
+| Where the camera goes | `render.py`, `goal()` |
+| Colours, or a new theme | `render.py`, `THEMES` (add a line) |
+| What's on screen in each scene | `render.py`, `frame()` |
+| The stat cards | `render.py`, the `stat(...)` lines in `frame()` |
+| The flying lesson | `render.py`, `runway()` |
+| How the globe is lit | `globe.c` |
+| Map colours | `setup_map.py`, then delete `build/*.npy` |
 
-Credits: Natural Earth (map), NASA imagery via three-globe, mwgg/Airports (airport list), Anton and Inter fonts (OFL).
+Run `python render.py preview` after each change. It takes seconds, a full video takes minutes.
+
+Credits: Natural Earth (map), NASA imagery via three-globe, mwgg/Airports (airport list), fonts from Google Fonts (OFL); names ending in TW are fixed-weight copies.
 
 Code is under the MIT license.

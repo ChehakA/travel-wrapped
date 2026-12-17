@@ -1,6 +1,9 @@
 {
   "name": "Alex",
   "year": 2026,
+  "theme": "daylight",
+  "font": "DM Serif Display",
+  "dates": "month",
   "flights": [
     {"date": "2026-01-12", "from": "BOS", "to": "LHR", "minutes": 400},
     {"date": "2026-01-20", "from": "LHR", "to": "BOS", "minutes": 450},
@@ -16,6 +19,10 @@
     {"date": "2026-08-19", "from": "LIS", "to": "BOS", "minutes": 470},
     {"date": "2026-10-10", "from": "BOS", "to": "DEN", "minutes": 275},
     {"date": "2026-10-14", "from": "DEN", "to": "BOS", "minutes": 235}
+  ],
+  "drives": [
+    {"date": "2026-05-17", "title": "Portland", "round_trip": true, "miles": 348, "minutes": 360,
+     "path": [["Seattle", 47.61, -122.33], [47.04, -122.90], [46.14, -122.91], ["Portland", 45.52, -122.68]]}
   ],
   "photo_stops": [
     {"after": "2026-02-18", "title": "Denver", "caption": "Denver, February", "photos": ["mountains.png", "dusk.png"]},
